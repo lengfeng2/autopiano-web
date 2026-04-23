@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线钢琴 - 为音乐爱好者打造</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>在线钢琴</h1>
+            <p>为钢琴爱好者、音乐爱好者以及所有创造者提供一个优雅、简洁的平台</p>
+        </header>
+
+        <main>
+            <div class="piano-container">
+                <div class="piano">
+                    <!-- 白键和黑键将通过JavaScript动态生成 -->
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="keyboard-hint">
+                    <h3>键盘控制</h3>
+                    <p>使用键盘按键来演奏钢琴：</p>
+                    <div class="keyboard-keys">
+                        <span class="key">a</span>
+                        <span class="key">s</span>
+                        <span class="key">d</span>
+                        <span class="key">f</span>
+                        <span class="key">g</span>
+                        <span class="key">h</span>
+                        <span class="key">j</span>
+                        <span class="key">k</span>
+                        <span class="key">l</span>
+                        <span class="key">;</span>
+                        <span class="key">'</span>
+                    </div>
+                    <div class="keyboard-keys">
+                        <span class="key">w</span>
+                        <span class="key">e</span>
+                        <span class="key">r</span>
+                        <span class="key">t</span>
+                        <span class="key">y</span>
+                        <span class="key">u</span>
+                        <span class="key">i</span>
+                        <span class="key">o</span>
+                        <span class="key">p</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="teaching-section">
+                <h2>教学功能</h2>
+                <div class="sheet-music">
+                    <h3>示例谱子：小星星</h3>
+                    <div class="notes">
+                        <span class="note" data-note="C4">C</span>
+                        <span class="note" data-note="C4">C</span>
+                        <span class="note" data-note="G4">G</span>
+                        <span class="note" data-note="G4">G</span>
+                        <span class="note" data-note="A4">A</span>
+                        <span class="note" data-note="A4">A</span>
+                        <span class="note" data-note="G4">G</span>
+                        <span class="rest">-</span>
+                        <span class="note" data-note="F4">F</span>
+                        <span class="note" data-note="F4">F</span>
+                        <span class="note" data-note="E4">E</span>
+                        <span class="note" data-note="E4">E</span>
+                        <span class="note" data-note="D4">D</span>
+                        <span class="note" data-note="D4">D</span>
+                        <span class="note" data-note="C4">C</span>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="playBtn" class="btn">播放示例</button>
+                    <button id="stopBtn" class="btn">停止</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 在线钢琴 - 为音乐爱好者打造</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
