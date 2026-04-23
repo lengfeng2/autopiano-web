@@ -172,12 +172,9 @@ function createPiano() {
     const whiteKeyWidth = 60;
     const blackKeyWidth = 40;
     
-    // 跟踪白键的位置
-    let whiteKeyIndex = 0;
-    let whiteKeyPosition = 0;
-    
     // 记录每个白键的位置，用于计算黑键位置
     const whiteKeyPositions = [];
+    let whiteKeyPosition = 0;
     
     // 先计算所有白键的位置
     KEYS.forEach(keyConfig => {
@@ -187,8 +184,8 @@ function createPiano() {
         }
     });
     
-    // 重置白键索引
-    whiteKeyIndex = 0;
+    // 跟踪已经处理的白键数量
+    let whiteKeyCount = 0;
     
     KEYS.forEach((keyConfig, index) => {
         const keyElement = document.createElement('div');
@@ -203,13 +200,16 @@ function createPiano() {
         
         // 设置位置
         if (keyConfig.type === 'white') {
-            // 白键使用默认的flex布局
-            whiteKeyIndex++;
+            // 白键使用默认的flex布局，不需要手动设置位置
+            // 记录已经处理的白键数量
+            whiteKeyCount++;
         } else {
             // 黑键需要绝对定位
-            // 黑键位于前一个白键和当前白键之间
+            // 黑键位于前一个白键的右侧
             // 位置 = 前一个白键位置 + 白键宽度 - 黑键宽度/2
-            const blackKeyPosition = whiteKeyPositions[whiteKeyIndex] + whiteKeyWidth - (blackKeyWidth / 2);
+            // 使用 whiteKeyCount - 1 来获取前一个白键的索引
+            const previousWhiteKeyIndex = whiteKeyCount - 1;
+            const blackKeyPosition = whiteKeyPositions[previousWhiteKeyIndex] + whiteKeyWidth - (blackKeyWidth / 2);
             keyElement.style.left = `${blackKeyPosition}px`;
         }
         
