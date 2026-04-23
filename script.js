@@ -50,10 +50,10 @@ const KEYBOARD_MAP = {
     'l': 'D5',
     'i': 'D#5',
     ';': 'E5',
-    'p': 'F5',
+    '\'': 'F5',
     'o': 'F#5',
     '[': 'G5',
-    ']': 'G#5',
+    'p': 'G#5',
     '\\': 'A5'
 };
 
@@ -76,10 +76,10 @@ const KEYS = [
     { note: 'D5', type: 'white', label: 'l' },
     { note: 'D#5', type: 'black', label: 'i' },
     { note: 'E5', type: 'white', label: ';' },
-    { note: 'F5', type: 'white', label: 'p' },
+    { note: 'F5', type: 'white', label: '\'' },
     { note: 'F#5', type: 'black', label: 'o' },
     { note: 'G5', type: 'white', label: '[' },
-    { note: 'G#5', type: 'black', label: ']' },
+    { note: 'G#5', type: 'black', label: 'p' },
     { note: 'A5', type: 'white', label: '\\' }
 ];
 
@@ -168,7 +168,29 @@ function highlightKey(note) {
 function createPiano() {
     pianoElement = document.querySelector('.piano');
     
+    // 白键宽度和黑键宽度
+    const whiteKeyWidth = 60;
+    const blackKeyWidth = 40;
+    
+    // 跟踪白键的位置
+    let whiteKeyIndex = 0;
+    let whiteKeyPosition = 0;
+    
+    // 记录每个白键的位置，用于计算黑键位置
+    const whiteKeyPositions = [];
+    
+    // 先计算所有白键的位置
     KEYS.forEach(keyConfig => {
+        if (keyConfig.type === 'white') {
+            whiteKeyPositions.push(whiteKeyPosition);
+            whiteKeyPosition += whiteKeyWidth;
+        }
+    });
+    
+    // 重置白键索引
+    whiteKeyIndex = 0;
+    
+    KEYS.forEach((keyConfig, index) => {
         const keyElement = document.createElement('div');
         keyElement.className = `${keyConfig.type}-key`;
         keyElement.setAttribute('data-note', keyConfig.note);
@@ -178,6 +200,18 @@ function createPiano() {
         labelElement.className = 'key-label';
         labelElement.textContent = keyConfig.label;
         keyElement.appendChild(labelElement);
+        
+        // 设置位置
+        if (keyConfig.type === 'white') {
+            // 白键使用默认的flex布局
+            whiteKeyIndex++;
+        } else {
+            // 黑键需要绝对定位
+            // 黑键位于前一个白键和当前白键之间
+            // 位置 = 前一个白键位置 + 白键宽度 - 黑键宽度/2
+            const blackKeyPosition = whiteKeyPositions[whiteKeyIndex] + whiteKeyWidth - (blackKeyWidth / 2);
+            keyElement.style.left = `${blackKeyPosition}px`;
+        }
         
         // 鼠标事件
         keyElement.addEventListener('mousedown', () => {

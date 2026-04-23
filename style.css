@@ -99,12 +99,7 @@ header p {
     transform: translateY(5px);
 }
 
-/* 黑键位置 */
-.black-key:nth-child(2) { left: 40px; }
-.black-key:nth-child(4) { left: 100px; }
-.black-key:nth-child(7) { left: 220px; }
-.black-key:nth-child(9) { left: 280px; }
-.black-key:nth-child(11) { left: 340px; }
+/* 黑键位置将通过JavaScript动态计算 */
 
 /* 琴键标签 */
 .key-label {
